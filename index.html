@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sukuna Dwulicy</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =========================================================
+   PODSTAWY
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    /* scroll-behavior: smooth; */
+}
+
+body {
+    margin: 0;
+
+    background: #0d0d0d;
+    color: #ddd5c8;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =========================================================
+   GÓRNY PASEK
+   ========================================================= */
+
+.topbar {
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+
+    background: #0b0b0b;
+
+    border-bottom: 1px solid #332f2a;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #4CC9F0;
+}
+
+
+
+
+
+/* =========================================================
+   GŁÓWNY UKŁAD STRONY
+   ========================================================= */
+
+.page-layout {
+    display: grid;
+
+    grid-template-columns: 240px minmax(0, 1fr);
+
+    min-height: calc(100vh - 80px);
+}
+
+
+/* =========================================================
+   LEWY SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    padding: 40px 22px;
+
+    background: #0c0c0c;
+
+    border-right: 1px solid #332f2a;
+}
+
+
+/* =========================================================
+   NUMER PLIKU
+   ========================================================= */
+
+.case-number {
+    margin-bottom: 35px;
+}
+
+.case-number p {
+    margin: 0 0 15px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #ddd5c8;
+}
+
+.case-number h2 {
+    margin: 0;
+
+    font-size: 52px;
+    line-height: 1;
+
+    color: #ddd5c8;
+}
+
+
+/* =========================================================
+   NAWIGACJA W SIDEBARZE
+   ========================================================= */
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BOXIKI W SIDEBARZE
+   ========================================================= */
+
+.sidebar-box {
+    margin-bottom: 22px;
+    padding: 17px;
+
+    border: 1px solid #37332d;
+
+    background: #0e0e0d;
+}
+
+.sidebar-box h3 {
+    margin: 0 0 16px;
+
+    font-size: 18px;
+
+    color: #ddd5c8;
+}
+
+.small-text {
+    margin: 8px 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #918779;
+}
+
+
+/* =========================================================
+   LICZNIK ODWIEDZIN
+   ========================================================= */
+
+.visitor-counter {
+    display: flex;
+
+    gap: 3px;
+
+    margin: 12px 0 10px;
+}
+
+.visitor-counter span {
+    width: 24px;
+    height: 32px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #1b1a17 0%,
+            #12110f 48%,
+            #070707 50%,
+            #171512 52%,
+            #11100e 100%
+        );
+
+    border: 1px solid #403a32;
+
+    color: #c9bda9;
+
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+
+    text-shadow: 0 0 4px #817464;
+}
+
+
+/* =========================================================
+   STATUS ŹRÓDEŁ
+   ========================================================= */
+
+.source-status {
+    margin: 18px 0;
+}
+
+.source-status:last-child {
+    margin-bottom: 0;
+}
+
+.source-status p {
+    margin: 0 0 5px;
+
+    font-size: 14px;
+}
+
+.source-status small {
+    margin-left: 16px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: #81776a;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+}
+
+.status-dot.offline {
+    background: #8b2721;
+
+    box-shadow: 0 0 5px rgba(139, 39, 33, 0.5);
+}
+
+.status-dot.archived {
+    background: #8b7355;
+}
+
+
+/* =========================================================
+   DATA ARCHIWUM
+   ========================================================= */
+
+.archive-date {
+    margin: 20px 0 0;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #81776a;
+}
+
+.archive-date strong {
+    color: #c9bda9;
+}
+
+
+/* =========================================================
+   GŁÓWNA CZĘŚĆ
+   ========================================================= */
+
+.content {
+    min-width: 0;
+
+    background: #0d0d0d;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 55px 55px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 70% 50%,
+            #151311 0%,
+            #0d0d0d 55%,
+            #0b0b0b 100%
+        );
+
+    border-bottom: 1px solid #332f2a;
+}
+
+
+/* bardzo delikatna winieta */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0.18)
+        );
+}
+
+.hero-text {
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/*
+   TEN TYTUŁ ZOSTAWIAMY.
+*/
+
+.hero h1 {
+    margin: 0 0 10px;
+
+    font-size: clamp(60px, 7vw, 100px);
+    line-height: 1;
+
+    font-weight: bold;
+
+    color: #ddd5c8;
+
+    letter-spacing: -4px;
+}
+
+.hero h2 {
+    margin: 0;
+
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.1;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #eee5d7;
+}
+
+.hero p {
+    margin: 20px 0 0;
+
+    font-size: 19px;
+
+    color: #ddd5c8;
+}
+
+
+/* =========================================================
+   PASEK INFORMACYJNY POD HERO
+   ========================================================= */
+
+.archive-meta {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-bottom: 1px solid #332f2a;
+
+    background: #0c0c0c;
+}
+
+.archive-meta div {
+    min-height: 82px;
+
+    padding: 19px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-right: 1px solid #332f2a;
+}
+
+.archive-meta div:last-child {
+    border-right: none;
+}
+
+.archive-meta span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: #8b2721;
+}
+
+.archive-meta strong {
+    display: block;
+
+    font-size: 15px;
+    font-weight: normal;
+
+    color: #d7cfc1;
+}
+
+
+/* =========================================================
+   CREEPYPASTA / ARTYKUŁ
+   ========================================================= */
+
+.story {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 75px 70px 110px;
+}
+
+
+/* =========================================================
+   NAGŁÓWEK HISTORII
+   ========================================================= */
+
+.story-header {
+    margin-bottom: 55px;
+
+    padding-bottom: 35px;
+
+    border-bottom: 1px solid #332f2a;
+}
+
+.section-label {
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #8b2721;
+}
+
+.story-header h2 {
+    margin: 12px 0 15px;
+
+    font-size: 38px;
+    font-weight: normal;
+
+    color: #e1d8ca;
+}
+
+.story-intro {
+    max-width: 680px;
+
+    margin: 0;
+
+    font-size: 15px;
+    font-style: italic;
+
+    line-height: 1.7;
+
+    color: #9c9284;
+}
+
+
+/* =========================================================
+   TEKST HISTORII
+   ========================================================= */
+
+.story-text {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 18px;
+    line-height: 1.9;
+
+    color: #d4ccbf;
+}
+
+.story-text p {
+    margin: 0 0 30px;
+}
+
+
+/*
+   Pierwszy akapit może być trochę większy.
+   Jak ci się nie spodoba, usuń ten fragment.
+*/
+
+.story-text > p:first-child::first-letter {
+    float: left;
+
+    margin: 5px 9px 0 0;
+
+    font-size: 55px;
+    line-height: 0.8;
+
+    color: #8b2721;
+}
+
+
+/* =========================================================
+   OBRAZKI W HISTORII
+   ========================================================= */
+
+.story-image {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 60px 0;
+
+    overflow: hidden;
+}
+
+.story-image img {
+    display: block;
+
+    /* Zdjęcie nigdy nie może być szersze od kolumny tekstu */
+    max-width: 100%;
+    width: auto;
+
+    /* Zabezpieczenie przed bardzo wysokimi grafikami */
+    max-height: 700px;
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    border: 1px solid #403a32;
+}
+
+.story-image figcaption {
+    margin-top: 9px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: #776e61;
+}
+
+
+/* Placeholder zostaje tylko na wypadek, gdybyś chciał
+   później dodać miejsce pod obraz, którego jeszcze nie masz. */
+
+.image-placeholder {
+    width: 100%;
+    min-height: 250px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #11100e,
+            #181613
+        );
+
+    border: 1px solid #403a32;
+
+    color: #625a50;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+
+/* =========================================================
+   ŹRÓDŁA
+   ========================================================= */
+
+.sources {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 65px 70px 85px;
+
+    border-top: 1px solid #332f2a;
+}
+
+.section-title span {
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #8b2721;
+}
+
+.section-title h2 {
+    margin: 8px 0 35px;
+
+    font-size: 32px;
+    font-weight: normal;
+
+    color: #ddd5c8;
+}
+
+
+/* =========================================================
+   POJEDYNCZE ŹRÓDŁO
+   ========================================================= */
+
+.source-entry {
+    display: grid;
+
+    grid-template-columns: 65px 1fr;
+
+    padding: 27px 0;
+
+    border-top: 1px solid #332f2a;
+}
+
+.source-entry:last-of-type {
+    border-bottom: 1px solid #332f2a;
+}
+
+.source-number {
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+
+    color: #766c5f;
+}
+
+.source-kind {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    color: #766c5f;
+}
+
+.source-entry a {
+    display: block;
+
+    width: fit-content;
+
+    margin-bottom: 9px;
+
+    font-size: 17px;
+
+    color: #d7cfc1;
+
+    text-decoration: underline;
+    text-decoration-color: #5c5449;
+
+    text-underline-offset: 4px;
+
+    transition: color 0.2s ease;
+}
+
+.source-entry a:hover {
+    color: #9b3028;
+}
+
+.source-entry small {
+    display: block;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 0.5px;
+
+    color: #766c5f;
+}
+
+.source-entry .source-offline {
+    color: #8b2721;
+}
+
+
+/* =========================================================
+   KONIEC ARCHIWUM
+   ========================================================= */
+
+.end-file {
+    margin-top: 80px;
+
+    padding-top: 25px;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #665e53;
+}
+
+
+/* =========================================================
+   SUBTELNA TEKSTURA
+   ========================================================= */
+
+/*
+   To nie jest obrazek.
+   Kilka gradientów robi prawie niewidoczną nierówność tła.
+*/
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    opacity: 0.035;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 255, 255, 0.3) 3px
+        );
+
+    mix-blend-mode: overlay;
+}
+
+
+/* =========================================================
+   ZAZNACZANIE TEKSTU
+   ========================================================= */
+
+::selection {
+    background: #6f211d;
+    color: #f1e7d8;
+}
+
+
+/* =========================================================
+   RESPONSYWNOŚĆ
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .page-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+
+
+
+
+    .hero {
+        padding: 45px;
+    }
+
+    .story,
+    .sources {
+        padding-left: 45px;
+        padding-right: 45px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / MAŁE EKRANY
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .topbar {
+        height: auto;
+
+        min-height: 70px;
+
+        padding: 20px;
+    }
+
+
+    .page-layout {
+        display: block;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #332f2a;
+    }
+
+    .case-number {
+        display: flex;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .case-number p {
+        margin: 0;
+    }
+
+    .case-number h2 {
+        font-size: 30px;
+    }
+
+
+
+
+
+
+
+    .sidebar-box {
+        display: none;
+    }
+
+    .hero {
+        min-height: 320px;
+
+        padding: 45px 30px;
+    }
+
+    .archive-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .archive-meta div:nth-child(2) {
+        border-right: none;
+    }
+
+    .archive-meta div:nth-child(-n+2) {
+        border-bottom: 1px solid #332f2a;
+    }
+
+    .story,
+    .sources {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+}
+
+
+/* =========================================================
+   TELEFON
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 270px;
+
+        padding: 35px 22px;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+
+        letter-spacing: -2px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .archive-meta {
+        display: block;
+    }
+
+    .archive-meta div {
+        min-height: auto;
+
+        border-right: none;
+        border-bottom: 1px solid #332f2a;
+    }
+
+    .story,
+    .sources {
+        padding: 50px 22px 70px;
+    }
+
+    .story-header h2 {
+        font-size: 31px;
+    }
+
+    .story-text {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .image-placeholder {
+        height: 250px;
+    }
+
+    .source-entry {
+        grid-template-columns: 40px 1fr;
+    }
+
+}
+img {
+    display: block;
+
+    /* Nigdy nie wychodź poza szerokość kontenera */
+    max-width: 100%;
+
+    /* Zachowaj proporcje */
+    height: auto;
+}
+
+/* Zdjęcia umieszczone we właściwej creepypaście */
+.story-text img {
+    max-width: 100%;
+    height: auto;
+
+    margin: 35px auto;
+
+    object-fit: contain;
+
+    border: 1px solid #403a32;
+}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="logo">
+      Opracowanie: Marici Skanda
+    </div>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <section class="case-number">
+        <p>PLIK:</p>
+        <h2>01</h2>
+      </section>
+
+      <section class="sidebar-box">
+
+        <h3>Odwiedzających</h3>
+
+        <div class="visitor-counter">
+
+          <span>0</span>
+          <span>0</span>
+          <span>1</span>
+          <span>3</span>
+          <span>3</span>
+          <span>7</span>
+
+        </div>
+
+        <p class="small-text">
+          2 osoby online
+        </p>
+
+      </section>
+
+
+      <!-- STATUS ŹRÓDEŁ -->
+
+      <section class="sidebar-box">
+
+        <h3>Status Źródeł</h3>
+
+
+        <div class="source-status">
+
+          <p>
+            <span class="status-dot offline"></span>
+            Oryginalny post
+          </p>
+
+          <small>
+            OFFLINE
+          </small>
+
+        </div>
+
+
+        <div class="source-status">
+
+          <p>
+            <span class="status-dot archived"></span>
+            Angielska wersja
+          </p>
+
+          <small>
+            Zarchiwizowana
+          </small>
+
+        </div>
+
+      </section>
+
+
+      <!-- INFO ARCHIWUM -->
+
+      <section
+        class="sidebar-box"
+        id="archive-info"
+      >
+
+        <h3>Informacje</h3>
+
+        <p class="small-text">
+          Japońska creepypasta zachowana ze starszego źródła online
+        </p>
+
+        <p class="archive-date">
+          Ostatnia aktualizacja
+          <br />
+
+          <strong>
+            5.03.2018
+          </strong>
+        </p>
+
+      </section>
+
+    </aside>
+
+
+
+    <!-- =================================== -->
+    <!-- GŁÓWNA TREŚĆ                        -->
+    <!-- =================================== -->
+
+    <main class="content">
+
+
+      <!-- =============================== -->
+      <!-- HERO                            -->
+      <!-- =============================== -->
+
+      <section class="hero">
+
+        <div class="hero-text">
+
+          <h1>
+            両面宿儺
+          </h1>
+
+          <h2>
+            RYOMEN SUKUNA
+          </h2>
+        </div>
+
+      </section>
+
+
+      <!-- =============================== -->
+      <!-- META POD HERO                   -->
+      <!-- =============================== -->
+
+      <section class="archive-meta">
+
+
+        <div>
+
+          <span>
+            TYP
+          </span>
+
+          <strong>
+            Creepypasta
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span>
+            POCHODZENIE
+          </span>
+
+          <strong>
+            Japonia
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span>
+            JĘZYK
+          </span>
+
+          <strong>
+            Polskie tłumaczenie
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span>
+            ŹRÓDŁO
+          </span>
+
+          <strong>
+            Zachowane
+          </strong>
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =============================== -->
+      <!-- CREEPYPASTA                     -->
+      <!-- =============================== -->
+
+      <article
+        class="story"
+        id="story"
+      >
+
+
+        <header class="story-header">
+
+          <span class="section-label">
+            TREŚĆ ARCHIWALNA
+          </span>
+
+
+          <p class="story-intro">
+            Poniższy tekst jest polskim tłumaczeniem
+            zachowanej angielskiej wersji japońskiej
+            opowieści internetowej.
+          </p>
+
+        </header>
+
+
+
+        <div class="story-text">
+
+
+          <p>
+            Pracuję w budowlance. 
+            Kilka dni temu pomagałem rozbierać starą, nieużywaną świątynię w prefekturze Iwate. 
+            Kiedy skończyliśmy ją rozbierać, jeden z moich współpracowników zawołał mnie.
+            <br>
+            --"Ej, chodź tu na chwilę!" - powiedział. Podszedłem do niego, 
+            a u jego stóp leżała długa drewniana skrzynia, 
+            która przez lata całkiem sczerniała.
+            <br>
+            --"Co to jest?" - zapytałem.
+            <br>
+            --"Nie mam pojęcia…" - wpatrywał się w nią. - "... Ale była w pomieszczeniu odciętym 
+            od reszty głównego pawilonu. 
+            Zadzwonię do jednego z kierowników i zapytam, co mamy z tym zrobić."
+            <br>
+            <br>
+            Skrzynia musiała mieć około dwóch metrów długości i była bardzo stara; 
+            drewno wyglądało, jakby zaczęło już gnić. Na zewnątrz przyklejone były białe kartki, 
+            a na nich coś napisano. Pismo było staromodne, ale widziałem też jakieś 
+            dopiski używające bardziej współczesnych słów i zwrotów. Mimo to 
+            kartki były podarte i brakowało ich fragmentów, więc większości tekstu nie dało się 
+            zrozumieć. Ledwo udało mi się odczytać coś takiego:
+            <br>
+            <br>
+            <b>Era Taishō? Lipiec? Rok? Za pomocą tego zaklęcia dwie strony Sukuny będą? nie… pieczęcie</b>
+            <br>
+            <br>
+            Coś w tym stylu. 
+          </p>
+          <p>
+            Skrzynia była szczelnie zabita gwoździami i nie wyglądało na to,
+            żeby dało się ją jakoś otworzyć. Kierownik kazał nam nic z nią 
+            nie robić i powiedział, że rano spróbuje skontaktować się z kimś, 
+            kto kiedyś pracował w tej świątyni. Na noc mieliśmy zostawić ją w 
+            jednym z prefabrykowanych budynków, których używaliśmy na miejscu.
+          </p>
+          <figure class="story-image">
+
+            <img src="Skrzynia.png" alt="Drewniana skrzynia">
+
+            <figcaption>
+              ZDJĘCIE PODGLĄDOWE — źródło nieznane
+            </figcaption>
+
+          </figure>
+          <p>
+              Następnego dnia, zanim jeszcze dotarłem do pracy, zadzwonił do mnie kierownik.
+            </p>
+            <p>
+                --"Co do tej skrzyni…" - zaczął, brzmiąc dość niespokojnie. - "...Rozmawiałem 
+                z byłym kapłanem i powiedział, że pod żadnym pozorem nie wolno jej otwierać. 
+                Rozumiesz? Bardzo mocno na to naciskał… Więc cokolwiek zrobicie, 
+                zostawcie ją w spokoju, dopóki on nie przyjedzie się tym zająć."
+            </p>
+            <p>
+                Żeby upewnić się, że wszystko pójdzie zgodnie z planem, 
+                zadzwoniłem do kierownika dyżurującego na 
+                miejscu i przekazałem mu, co usłyszałem.
+            </p>
+            <p>
+                --"Eee, chodzi o tę skrzynię, którą znaleźliśmy wczoraj…" - zacząłem.
+                <br>
+                --"A, to!" - przerwał mi kierownik. - "Kojarzysz tych dwóch chińskich 
+                studentów z wymiany, którzy u nas pracują? Nie uwierzysz, 
+                ale ci idioci otworzyli ją bez pytania. 
+                Musisz tu natychmiast przyjechać!"
+            </p>
+            <p>
+                Nagle zrobiło mi się bardzo nieprzyjemnie w żołądku. 
+                Pośpieszyłem do prefabrykowanego budynku, w którym była skrzynia. 
+                Wokół stało pięć czy sześć osób. 
+                Studenci z wymiany siedzieli przed budynkiem, patrząc tępo przed siebie.
+            </p>
+            <p>
+                --"Ci dwaj debile przyprowadzili tu w środku nocy 
+                jednego ze swoich znajomych" - powiedział kierownik, 
+                jakbyśmy w ogóle nie przerwali rozmowy. - "Uznali, że zabawnie będzie 
+                po prostu otworzyć skrzynię. Ale prawdziwy problem jest z tym, co było w środku… 
+                Podejdziesz i zobaczysz?"
+            </p>
+            <p>
+                Powiem prosto. W środku skrzyni znajdowało się coś, 
+                co wyglądało jak zmumifikowany człowiek trzymający ręce w pozycji bokserskiej. 
+                Ale coś było nie tak… Miał dwie głowy. Zastanawiałem się, 
+                czy to może jakaś mutacja, coś jak bliźnięta syjamskie. 
+                Albo może nawet jakiś ludzki żart, mistyfikacja, wiesz? 
+                Ale wtedy kierownik mówił dalej.
+            </p>            
+            <figure class="story-image">
+  
+              <img src="mumia.png" alt="Mumia">
+  
+              <figcaption>
+                ZDJĘCIE PODGLĄDOWE — źródło nieznane
+              </figcaption>
+  
+            </figure>
+            <p>
+                --"I spójrz na nich" - wskazał na Chińczyków. - "Nie wiem, 
+                czy są w szoku, czy co, ale odkąd tu przyszedłem, nie powiedzieli ani słowa."
+            </p>
+            <p>
+                I dokładnie tak było. Nieważne, ile razy ich pytaliśmy, 
+                oni tylko siedzieli i wpatrywali się pustym wzrokiem przed siebie. 
+                Japoński znali wystarczająco dobrze, więc to nie tak, że nas nie rozumieli.
+            </p>
+            <p>
+                Zapomniałem wcześniej wspomnieć, 
+                ale dokładniej opiszę, jak wyglądała ta mumia. 
+                Miała dwie głowy, po jednej z każdej strony ciała. 
+                Miała też dwa zestawy rąk: dwie ręce po prawej i dwie po lewej stronie. 
+                Nogi miała dwie, jak zwykły człowiek. Dziwne, prawda? 
+                Widziałem w internecie i na 2chanie różne dziwne zdjęcia deformacji, 
+                ale to naprawdę mną wstrząsnęło. Mimo wszystko zachowałem jeszcze na tyle rozsądku, 
+                żeby założyć, że to albo jakaś mutacja, albo zwykłe oszustwo.
+            </p>
+            <p>
+                W końcu zawieźliśmy tych dwóch studentów z wymiany do szpitala i zaczęliśmy 
+                rozmawiać o tym, czy powinniśmy wezwać policję. Wtedy przyjechał były kapłan, 
+                samochodem prowadzonym przez jego syna. Musiał mieć ponad osiemdziesiąt lat.
+            </p>
+            <p>
+                --"Otworzyliście to?! Wy głupcy, otworzyliście to?! 
+                To koniec, jeśli to otworzyliście, to już koniec…" - to były pierwsze słowa, 
+                jakie z siebie wyrzucił.
+            </p>
+            <p>
+                Aż otworzyliśmy usta ze zdziwienia, gdy zobaczyliśmy, 
+                z jaką wściekłością kapłan na nas krzyczy. 
+                Potem jednak odwrócił się do swojego syna i zaczął wrzeszczeć na niego. 
+                Mówił silnym dialektem z Iwate, ale zapiszę to tutaj w bardziej standardowej formie.
+            </p>
+            <p>
+                --"A ty! Obiecałeś, że wyślesz <b>Sukunę Dwulicego</b> do tamtej świątyni w Kioto! 
+                I tego nie zrobiłeś, ty debilu! Jak można być aż tak głupim?!
+            </p>
+            <p>
+                Naprawdę nie spodziewałbyś się, że osiemdziesięcioletni mężczyzna potrafi tak krzyczeć.
+            </p>
+            <p>
+                --"Kto to otworzył?" - zażądał odpowiedzi, znowu odwracając się do nas. 
+                - "Zawieźliście ich do szpitala? Dla nich prawdopodobnie jest już za późno, 
+                ale mogę jeszcze spróbować oczyścić tych z was, którzy tu są."
+            </p>
+            <p>
+                Wszyscy byliśmy mocno przestraszeni i zanim zdążyliśmy cokolwiek odpowiedzieć, 
+                starzec zaczął recytować coś, co brzmiało jak sutry, 
+                jednocześnie mocno uderzając nas po plecach. 
+                Trwało to chyba z trzydzieści minut. Na koniec zapakował skrzynię do samochodu.
+            </p>
+            <p>
+                --"Bardzo mi was wszystkich żal" - powiedział tuż przed odjazdem - "ale nie zostało 
+                wam dużo życia.""
+            </p>
+            <p>
+                Później dostaliśmy wiadomość, 
+                że jeden z Chińczyków zmarł na zawał mięśnia sercowego. 
+                Nawet lekarze nie potrafili tego wyjaśnić. 
+                Drugi został przeniesiony do szpitala psychiatrycznego.
+            </p>
+            <p>
+                Co dziwne, nawet niektórzy z nas, którzy nie byli obecni przy otwieraniu skrzyni, 
+                zaczęli mieć problemy. Trzy osoby z naszej ekipy w tajemniczy sposób 
+                dostały gorączki i nie były w stanie robić nic poza spaniem. 
+                Ja nadepnąłem na gwóźdź, który przeszedł mi na wylot przez stopę, i musiałem 
+                mieć założone pięć szwów.
+            </p>
+            <p>
+                Może ta mumia naprawdę była jakimś zdeformowanym człowiekiem i przez dyskryminację, 
+                której doświadczał, za życia czuł tak ogromną nienawiść, że jej część pozostała 
+                po śmierci, żeby przekląć tych, którzy go znaleźli. 
+                To znaczy… on, to, czymkolwiek było… wyglądało naprawdę przerażająco. 
+                Dawno temu w okolicy świątyni znajdowały się wioski. 
+                Może to ma z tym jakiś związek… A może nie.
+            </p>
+            <p>
+                W każdym razie mam nadzieję, że uda mi się przeżyć długie i spełnione życie.
+            </p>
+            <p>
+            Przepraszam, że tyle czekaliście. 
+            Nagle była u mnie awaria prądu i straciłem elektryczność. 
+            Trochę zaczynam panikować…
+            </p>
+            <p>
+            W każdym razie, lubię przeglądać okultystyczne fora na 2chanie, 
+            więc takie rzeczy naprawdę mnie interesują. 
+            Ciekawość wzięła nade mną górę - chciałem poznać prawdę. 
+            Dzwoniłem do kapłana kilka razy, ale wszystkie moje pytania zostały zignorowane. 
+            Jednak jego syn, który miał około pięćdziesięciu lat i pracował jako agent nieruchomości, 
+            również zostawił tego dnia swoje dane kontaktowe ekipie budowlanej. 
+            W porównaniu do ojca był też dość pogodnym człowiekiem i bardziej otwartym. 
+            Pomyślałem, że może spróbuję porozmawiać z nim.
+            </p>
+            <p>
+            Zadzwoniłem do niego dzisiejszego wieczoru - może trochę za późno… - i udało mi się 
+            umówić z nim na jutro, bo akurat był gdzieś na piciu. 
+            Może jutro dowiem się czegoś więcej. Wtedy znowu napiszę.
+            </p>
+            <p>
+            Pamiętam, że była kiedyś historia o Sukunie Dwulicym wydana jako manga. 
+            Opowiadała o rodzinie znanej jako Sukuna; uważano ich za cudzoziemców, 
+            którzy dawno temu przybyli do Japonii i przekazali ludziom starożytnej Japonii 
+            wiedzę o swojej kulturze. Miało to ogromny wpływ na kulturę ludu Izumo, który 
+            żył na terenach dzisiejszego Shikoku. Lud Inaba ze starożytnej prefektury Tottori 
+            również mógł wykorzystać te opowieści przy tworzeniu własnych mitów, 
+            takich jak mit o Białym Zającu z Inaby i Ookuninushim. Kiedy dwór cesarski Yamato 
+            rozkazał inwazję na ziemie Izumo, klan Sukuna został wypędzony do regionu Hida, 
+            znajdującego się tam, gdzie obecnie leży prefektura Gifu.
+            </p>
+            <p>
+            Według Kronik Japonii w Hidzie istniały potwory znane jako Sukuna. 
+            Podobno zabijały wielu ludzi, więc wysłano żołnierzy, aby je zgładzić.
+            </p>
+            <p>
+            Krótko mówiąc, Sukuna przybyli do Japonii, zanim istniał dwór Yamato. 
+            Byli cudzoziemcami, którzy nauczyli Japonię swojej kultury - być może pochodzili ze 
+            starożytnych Indii - i zajmowali się obróbką żelaza, a więc nauczyli Japonię metalurgii.
+            </p>
+            <p>
+            I gdzieś w Izumo znaleziono jaskinię. Wewnątrz była statua, 
+            pod którą nabazgrano słowa:
+            </p>
+            <p>
+            <b>"Wygnaj dwa oblicza znajdujące się wewnątrz."</b>
+            </p>
+            <p>
+            Zapisano, że lud Sukuna przybył do Japonii na czymś zwanym Kagami-no-fune, 
+            czyli Lustrzanym Statku. Statek wydzielał czarny, błyszczący połysk, 
+            gdy sunął po wodzie. Znaki użyte do zapisania nazwy łodzi, 
+            羅魔船, czyta się dosłownie jako Rama-sen, przy czym „rama” oznacza rodzaj 
+            hebanowego drzewa. Może skrzynia, którą znaleźliśmy, została wyrzeźbiona z tego 
+            samego hebanu…?
+            </p>
+            <p>
+            I może Sukuna Dwulicy, którego znaleźliśmy, jest jednym z potomków ludu Sukuna, 
+            którym udało się uciec do Iwate.
+            </p>
+            <p>
+            …Zdaję sobie sprawę, że niezbyt pasuje to do paranormalnego klimatu tutejszych 
+            tablic okultystycznych, ale ciągle myślałem, że to może być prawda.
+            </p>
+            <p>
+            Przepraszam za opóźnienie w dalszym opisywaniu historii. 
+            Wiem, że miałem spotkać się z synem kapłana, ale ostatecznie porozmawialiśmy 
+            właśnie przez telefon, skoro chodziło tylko o rozmowę. 
+            Rozmawialiśmy około trzydziestu minut i powiedział mi naprawdę dużo. 
+            Wygląda na całkiem gadatliwego człowieka. Zapiszę tutaj streszczenie 
+            najważniejszych punktów:
+            </p>
+            <p>
+            On: Przepraszam, staruszek właśnie mi o tym przypomniał… 
+            Szczerze mówiąc, nawet rozmowa przez telefon jest ryzykowna. <br>
+
+            Ja: Niech się pan nie martwi! I tak proszę pana o zbyt wiele. 
+            Ale jeśli mogę zapytać - czym dokładnie jest ta rzecz? <br>
+
+            On: To zdeformowany człowiek, który w erze Taishō był pokazywany w pokazach osobliwości. <br>
+
+            Ja: Czyli… on naprawdę żył w takim stanie? Dwie osoby w jednym ciele?… 
+            Coś jak bliźnięta syjamskie, prawda? <br>
+
+            On: Dokładnie. Podobno po urodzeniu przez jakiś czas żył w małej wiosce w Iwate, 
+            ale jego rodzice byli skrajnie biedni i ostatecznie sprzedali dziecko 
+            handlarzowi niewolników. Jakoś trafił potem do pokazu osobliwości. <br>
+
+            Ja: Rany… A jak skończył jako mumia? <br>
+
+            On: Mówiąc najprościej, wziął udział w czymś, co nazywamy sokushinbutsu. 
+            To zasadniczo sytuacja, w której mnich doprowadza się do śmierci w taki sposób, 
+            że przez utratę płynów i tłuszczu ciało ulega mumifikacji. <br>
+
+            Ja: Co?! Chce pan powiedzieć, że sam sobie to zrobił?! <br>
+
+            On: …Na pewno chcesz o tym rozmawiać? <br>
+
+            Ja: Tak… Tak, naprawdę chcę usłyszeć, co ma pan do powiedzenia. <br>
+
+            On: Hahah! Dobrze, dobrze… Szczerze mówiąc, nie zamierzałem mówić ci wszystkiego… 
+            Ale zrobiono to wbrew jego woli. W tamtym czasie istniała pewna grupa religijna. 
+            Dzisiaj nazwano by ją kultem… Myślę, że nadal działają w ukryciu, więc wybacz, 
+            ale nie powiem ci ich nazwy… <br>
+
+            Ja: Gdyby podał pan nazwę, czy ktokolwiek wiedziałby, 
+            o jakiej… eee, „grupie religijnej” pan mówi? <br>
+
+            On: Hahahah! Nie wiem, nie wiem. 
+            Są bardziej tajemniczy niż nawet najbardziej tajemnicze grupy religijne… 
+            To prawdziwi poganie. <br>
+            
+            Ja: Naprawdę… <br>
+
+            On: Założyciele tej grupy byli okropni. Jej członkowie używali wyłącznie gehō. <br>
+
+            Ja: Gehō? <br>
+
+            On: Mówiąc prościej, obejmuje to rzeczy, 
+            których według buddyzmu nie powinno się robić - magię. Możesz kojarzyć, 
+            że Tachikawa-ryū, podsekta buddyzmu Shingon, była atakowana 
+            jako zła i używająca magii… Ale prawdę mówiąc, to nie jest takie proste. <br>
+
+            Ja: …Co dokładnie ma pan na myśli? <br>
+
+            On: Z tamtych czasów nie zachowało się właściwie zbyt wiele zapisów, 
+            a wiele zaangażowanych osób używało pseudonimów. 
+            Żadna ważna persona nigdy nie wyszła publicznie i nie przyznała się do powiązań, 
+            a nawet jeśli ta grupa nadal istnieje, może nie mieć żadnego związku z 
+            obecnymi przywódcami. Chyba mogę podać ci jedno imię… Mononobe Tengoku. 
+            To ich przywódca. <br>
+
+            Ja: Mononobe Tengoku? To pseudonim, prawda? <br>
+
+            On: Tak. I kiedy poszedł na pokaz osobliwości, 
+            zapłacił ogromną sumę pieniędzy za kilka… osobliwości. 
+            W tym za bliźnięta syjamskie, które widziałeś. <br>
+
+            Ja: I…? <br>
+
+            On: Wiesz coś o truciznach, o kodoku? 
+            Znak kanji daje pewną wskazówkę co do klątwy. 
+            Jeśli mu się przyjrzysz, są w nim trzy znaki oznaczające „owada”. <br>
+
+            Ja: Słyszałem, że jeśli wrzuci się mnóstwo jadowitych robaków do słoika, 
+            to można stworzyć klątwę z tego, który przeżyje najdłużej. O to panu chodzi? 
+            (Właściwie przeczytałem to w mandze, lol!) <br>
+
+            On: Właśnie o to! Skąd o tym wiesz? To całkiem niesamowite. <br>
+
+            Ja: Eee… Cóż… Nieważne, co z tym? <br>
+
+            On: Tengoku zastosował tę metodę na ludziach. <br>
+
+            Ja: Co?! Zamknął grupę ludzi razem w jednym pomieszczeniu? Żartuje pan, prawda? <br>
+
+            On:
+            (W tym momencie zdenerwował się tym komentarzem.)
+            Ja tylko powtarzam to, co powiedział mi ojciec. 
+            Jeśli mi nie wierzysz, mogę przestać mówić. <br>
+
+            Ja: Przepraszam!… Proszę kontynuować. <br>
+
+            On: Dobrze. Korzystając z tej opowieści o klątwie jako inspiracji, 
+            Tengoku postanowił spróbować zrobić to samo z ludźmi. 
+            Nie wiem, gdzie znajdowała się główna siedziba tej grupy, 
+            ale przeprowadził swój eksperyment w ukrytym pomieszczeniu w piwnicy. 
+            I ostatnią żywą istotą w tym pokoju były bliźnięta, które widziałeś. <br>
+
+            Ja: Jak długo byli zamknięci w tym pomieszczeniu? <br>
+
+            On: Nie znam dokładnych szczegółów, ale wystarczająco długo, 
+            żeby osoby w środku zaczęły kanibalizować swoich towarzyszy, 
+            a także jeść i pić własne odchody. Wyobrażam sobie, że trwało to całkiem długo. <br>
+
+            Ja: Nie mogę powiedzieć, żebym szczególnie chciał to sobie wyobrażać… <br>
+
+            On: Wygląda na to, że Tengoku mógł ustawić cały eksperyment tak, 
+            żeby to właśnie bliźnięta przeżyły. 
+            Inne „osobliwości” zostały śmiertelnie zranione ostrzem albo innym ostrym narzędziem, 
+            a potem wrzucone do pomieszczenia. Bliźnięta przypominały mu asury, 
+            niższe bóstwa buddyjskie o wielu twarzach i kończynach. 
+            Tengoku był całkowicie oczarowany ich rzekomą boskością - albo może tym, 
+            jak złowieszczo wyglądały. <br>
+
+            Ja: Rozumiem… <br>
+
+            On: Bliźnięta przeżyły, ale ostatecznie dla Tengoku były tylko narzędziem. 
+            Później zamknięto je w innym pokoju, gdzie umarły z głodu. 
+            Następnie zabalsamowano je i ogłoszono, że są shinsokubutsu. 
+            Według staruszka właśnie tak stworzono Sukunę Dwulicego. <br>
+
+            Ja: Czym dokładnie jest Sukuna Dwulicy? <br>
+
+            On: Przykro mi, że nie znam wszystkich informacji, 
+            ale najwyraźniej w czasach legend Sukuna Dwulicy był dwugłową, 
+            czteroramienną bestią. Bliźnięta nazwano na cześć tej legendy. <br>
+
+            Ja: Ooo… <br>
+
+            On: Tengoku uczynił Sukune Dwulicego, którego znasz, głównym bóstwem swojej grupy. 
+            Czymś w rodzaju przeklętego talizmanu, jeśli chcesz tak to nazwać. 
+            Wierzył, że stworzył niezrównane zło. Coś, co mogło nawet zabijać innych. 
+            Także tych, którzy stali wyżej od niego. <br>
+
+            Ja: Kto był celem klątwy? <br>
+
+            On: …Mój ojciec uważa, że celem była Japonia. <br>
+
+            Ja: Japonia? Tengoku był szalony czy co? <br>
+
+            On: To zdecydowanie możliwe. Ale to nie wszystko, co potrafiła ta klątwa. 
+            Włożył coś do brzucha Sukuny Dwulicego… <br>
+
+            Ja: Co? <br>
+
+            On: Kości starożytnych ludzi. Ludzi zniszczonych przez Yamato, 
+            być może ludu Matsurowanu. Innymi słowy: tych, których dwór Yamato uznawał za zdrajców. 
+            Buntowników. Tengoku wziął sproszkowane szczątki ich kości i umieścił je w brzuchu 
+            bliźniąt. <br>
+
+            Ja: Jakim cudem udało mu się zdobyć coś takiego…?! <br>
+
+            On: Pewnie słyszałeś o takich rzeczach w telewizji albo gazetach. 
+            Wiesz, jak przy wykopaliskach starożytnych ruin i grobowców zatrudnia się robotników? 
+            Najwyraźniej udało mu się dostać na jedno z takich wykopalisk… A potem po prostu 
+            ukradł kości z miejsca prac. <br>
+
+            Ja: Z jakiegoś powodu to sprawia, że jeszcze bardziej chce mi się w to wierzyć… <br>
+
+            On: Prawda? Pomyślałem dokładnie to samo. 
+            A teraz posłuchaj o wszystkich katastrofach, 
+            które wydarzyły się w erze Taishō: <br>
+            <ul>
+                <li>1914, 3. rok ery Taishō: wybuch Sakurajimy, 9600 rannych.</li>
+                <li>1914, 3. rok ery Taishō: trzęsienie ziemi w prefekturze Akita, 94 zabitych.</li>
+                <li>1914, 3. rok ery Taishō: eksplozja w kopalni węgla Hōjō, 687 zabitych.</li>
+                <li>1916, 5. rok ery Taishō: wielki pożar Hakodate.</li>
+                <li>1917, 6. rok ery Taishō: Wielka Powódź we Wschodniej Japonii, 1300 zabitych.</li>
+                <li>1917, 6. rok ery Taishō: eksplozja w kopalni węgla Kirino, 361 zabitych.</li>
+                <li>1922, 11. rok ery Taishō: lawina w Oyashirazu sprawia, że pociągi wpadają do Morza Japońskiego, 130 zabitych.</li>
+                <li>1923, 12. rok ery Taishō: 1 września, Wielkie Trzęsienie Ziemi Kantō — 142 800 zabitych i zaginionych.</li>
+            </ul>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- =============================== -->
+      <!-- ŹRÓDŁA                          -->
+      <!-- =============================== -->
+
+      <section
+        class="sources"
+        id="sources"
+      >
+
+
+        <div class="section-title">
+
+          <span>
+            ARCHIWUM
+          </span>
+
+          <h2>
+            Źródła
+          </h2>
+
+        </div>
+
+
+
+        <!-- ORYGINALNY POST -->
+
+        <div class="source-entry">
+
+
+          <span class="source-number">
+            01
+          </span>
+
+
+          <div>
+
+            <span class="source-kind">
+              ORYGINAŁ
+            </span>
+
+
+            <a
+              href="TU_WKLEJ_LINK_DO_ORYGINALNEGO_POSTA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Oryginalny post ↗
+            </a>
+
+
+            <small class="source-offline">
+              STATUS: OFFLINE
+            </small>
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- ANGIELSKIE TŁUMACZENIE -->
+
+        <div class="source-entry">
+
+
+          <span class="source-number">
+            02
+          </span>
+
+
+          <div>
+
+            <span class="source-kind">
+              ANGIELSKIE TŁUMACZENIE
+            </span>
+
+
+            <a
+              href="https://okaruto.tumblr.com/post/33894749481/ryoumensukuna-part-3-two-headed-sukuna-end"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Okaruto - Angielskie tłumaczenie ↗
+            </a>
+
+
+            <small>
+              STATUS: DOSTĘPNE
+            </small>
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- KONIEC -->
+
+        <div class="end-file">
+
+          <span>
+            KONIEC MATERIAŁU
+          </span>
+
+        </div>
+
+
+      </section>
+
+
+    </main>
+
+  </div>
+
+</body>
+</html>
